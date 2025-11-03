@@ -1,0 +1,50 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Start backend (pip install)",
+			"type": "shell",
+			"command": "powershell",
+			"args": [
+				"-NoProfile",
+				"-ExecutionPolicy",
+				"Bypass",
+				"-Command",
+				"python -m venv backend\\.venv; .\\backend\\.venv\\Scripts\\Activate.ps1; pip install -r backend\\requirements.txt; $env:PYTHONPATH='backend'; uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload"
+			],
+			"isBackground": true,
+			"problemMatcher": [
+				"$eslint - stylish"
+			],
+			"group": "build"
+		},
+		{
+			"label": "Start backend (pip install)",
+			"type": "shell",
+			"command": "powershell",
+			"args": [
+				"-NoProfile",
+				"-ExecutionPolicy",
+				"Bypass",
+				"-Command",
+				"python -m venv backend\\.venv; .\\backend\\.venv\\Scripts\\Activate.ps1; pip install -r backend\\requirements.txt; $env:PYTHONPATH='backend'; uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload"
+			],
+			"isBackground": true,
+			"group": "build"
+		},
+		{
+			"label": "Backend: install and run",
+			"type": "shell",
+			"command": "powershell",
+			"args": [
+				"-NoProfile",
+				"-ExecutionPolicy",
+				"Bypass",
+				"-Command",
+				"Set-Location backend; if (-Not (Test-Path .venv)) { python -m venv .venv }; .\\.venv\\Scripts\\Activate.ps1; pip install -r requirements.txt; uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload"
+			],
+			"isBackground": true,
+			"group": "build"
+		}
+	]
+}
